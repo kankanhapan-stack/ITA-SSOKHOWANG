@@ -18,7 +18,7 @@ export async function loadYear(year) {
     ...k,
     moits: NS.sortMoits(moitsBy[k.id] || []).map((m) => {
       const its = NS.sortItems(itemsBy[m.id] || []);
-      return { ...m, items: its, evidence: its.filter(hasEvidence).length };
+      return { ...m, items: its, evidence: its.filter(hasEvidence).length, need: its.filter((i) => i.heading !== 'Y' || hasEvidence(i)).length };
     }),
   }));
 }

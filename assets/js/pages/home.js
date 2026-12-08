@@ -134,7 +134,7 @@ function renderSummary() {
   $('moitGrid').innerHTML = tree.map((k) => `
     <div class="ita-moit-row"><div class="ita-moit-row-label">${e(k.kpi)}</div><div class="ita-moit-strip">
     ${k.moits.map((m, i) => `<button type="button" class="ita-moit-chip ${m.evidence ? 'is-ready' : 'is-pending'}" data-jump-moit="${m.id}" title="${e(m.moit)}">
-      ${icon(m.evidence ? 'circle-check' : 'circle-dashed')}<span>${e(NS.moitBadge(m.moit, i + 1))}</span><span class="ita-moit-chip-count">${m.evidence}/${m.items.length}</span></button>`).join('') || '<span class="small text-muted">ยังไม่มีหมวด MOIT</span>'}
+      ${icon(m.evidence ? 'circle-check' : 'circle-dashed')}<span>${e(NS.moitBadge(m.moit, i + 1))}</span><span class="ita-moit-chip-count">${m.evidence}/${m.need}</span></button>`).join('') || '<span class="small text-muted">ยังไม่มีหมวด MOIT</span>'}
     </div></div>`).join('');
 
   $('secRecent').innerHTML = recent.length ? `
@@ -250,7 +250,7 @@ function accordion(list) {
     const ready = k.moits.filter((m) => m.evidence).length;
     return `<div class="accordion-item" id="kpi-${k.id}">
       <h3 class="accordion-header"><button class="accordion-button ${open ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseKpi${k.id}" aria-expanded="${open}" aria-controls="collapseKpi${k.id}">
-        <span class="ita-kpi-no">${e(NS.kpiNumber(k) || idx + 1)}</span>
+        <span class="ita-kpi-no">${e(NS.kpiNumber(k) || k.sort_order || idx + 1)}</span>
         <span class="ita-kpi-name">${e(k.kpi.replace(/^ตัวชี้วัดที่\s*\d+\s*/, '') || k.kpi)}<small>${e(k.moit_ref || '')} · ${e(k.main_dep || 'คณะกรรมการ ITA')}</small></span>
         <span class="ita-kpi-prog"><span class="ita-progress"><i style="width:${total ? (ready / total) * 100 : 0}%"></i></span><small>${ready}/${total} หมวดมีเอกสาร</small></span></button></h3>
       <div id="collapseKpi${k.id}" class="accordion-collapse collapse ${open ? 'show' : ''}"><div class="accordion-body">

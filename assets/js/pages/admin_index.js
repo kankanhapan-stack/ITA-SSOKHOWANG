@@ -79,7 +79,7 @@ function filtered() {
     moits: k.moits.map((m) => {
       const all = q && hit(m.moit);
       const items = m.items.filter((i) => (!st.show || (st.show === 'ready' ? hasEvidence(i) : !hasEvidence(i) && i.heading !== 'Y')) && (!q || all || hit(i.topic) || hit(i.filename)));
-      return { ...m, items, total: m.items.length, keep: !(q || st.show) || items.length > 0 || (all && !st.show) };
+      return { ...m, items, total: m.need, keep: !(q || st.show) || items.length > 0 || (all && !st.show) };
     }).filter((m) => m.keep),
   })).filter((k) => !(q || st.show) || k.moits.length);
 }
@@ -103,7 +103,7 @@ function render(focusId = '') {
         const open = force || opened.has('adminKpi' + k.id) || (first && idx === 0);
         return `<div class="accordion-item" id="kpi-${k.id}"><h3 class="accordion-header">
           <button class="accordion-button ${open ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#adminKpi${k.id}" aria-expanded="${open}">
-            <span class="ita-kpi-no">${e(NS.kpiNumber(k) || idx + 1)}</span><span class="ita-kpi-name">${e(k.kpi.replace(/^ตัวชี้วัดที่\s*\d+\s*/, '') || k.kpi)}<small>${e(k.moit_ref || '')} · ${e(k.main_dep || '-')}</small></span></button>
+            <span class="ita-kpi-no">${e(NS.kpiNumber(k) || k.sort_order || idx + 1)}</span><span class="ita-kpi-name">${e(k.kpi.replace(/^ตัวชี้วัดที่\s*\d+\s*/, '') || k.kpi)}<small>${e(k.moit_ref || '')} · ${e(k.main_dep || '-')}</small></span></button>
           ${can.moit || can.kpi || can.kpiDel ? `<span class="ita-kpi-tools">${can.moit ? `<button type="button" class="btn btn-sm btn-light border" data-act="moit-add" data-id="${k.id}">${icon('plus')}<span>เพิ่ม MOIT</span></button>` : ''}
             ${can.kpi ? btnIcon('kpi-edit', k.id, 'pencil', 'แก้ไขตัวชี้วัด') : ''}${can.kpiDel ? btnIcon('kpi-del', k.id, 'trash-2', 'ลบตัวชี้วัด', 'btn-light border text-danger') : ''}</span>` : ''}</h3>
           <div id="adminKpi${k.id}" class="accordion-collapse collapse ${open ? 'show' : ''}"><div class="accordion-body">${k.moits.map((m) => moitCard(m, force || opened.has('adminMoit' + m.id))).join('') || '<div class="text-muted">ยังไม่มีหมวด MOIT</div>'}</div></div></div>`;
