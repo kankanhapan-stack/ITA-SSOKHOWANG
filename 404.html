@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ไม่พบหน้าที่ต้องการ | ITA</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1.5rem; text-align: center; font-family: "Sarabun", "Leelawadee UI", sans-serif; background: #f3f6fb; color: #33435a; }
+    h1 { color: #10233d; margin: 0; font-size: 1.6rem; }
+    a { margin-top: 1rem; background: #1a56c4; color: #fff; padding: .7rem 1.4rem; border-radius: 10px; text-decoration: none; }
+    small { margin-top: 3rem; color: #5d6c82; }
+  </style>
+</head>
+<body>
+  <h1>ไม่พบหน้าที่ต้องการ</h1>
+  <p>ลิงก์อาจไม่ถูกต้อง หรือหน้านี้ถูกย้ายแล้ว</p>
+  <a id="home" href="/">กลับหน้าแรก ITA</a>
+  <small>DEVELOPMENT BY wITsaNU _&lt; · วิษณุ ศรีโยธา นักวิชาการคอมพิวเตอร์<br />กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกมลาไสย จังหวัดกาฬสินธุ์</small>
+  <script>
+    // GitHub Pages แบบโปรเจกต์มีชื่อ repository เป็นส่วนแรกของที่อยู่
+    if (location.hostname.endsWith('.github.io')) document.getElementById('home').href = '/' + (location.pathname.split('/')[1] || '') + '/';
+  </script>
+</body>
+</html>
