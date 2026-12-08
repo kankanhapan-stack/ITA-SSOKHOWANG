@@ -282,7 +282,8 @@ body.sidebar-collapsed .ita-main-area { margin-left: 0; }
 .ita-year-card dd { margin: 0; font-family: var(--ita-head); font-size: 1.15rem; font-weight: 600; color: var(--ita-ink); }
 .ita-perm-table th, .ita-perm-table td { text-align: center; }
 .ita-perm-table th:first-child, .ita-perm-table td:first-child { text-align: left; min-width: 260px; }
-.form-check-input { width: 1.25em; height: 1.25em; }
+.form-check-input { width: 1.25em; height: 1.25em; border-color: #7a889e; }
+.form-check-input:not(:checked) { background-color: #fff; }
 
 /* เข้าสู่ระบบ ติดตั้ง */
 .ita-auth { min-height: calc(100vh - 116px); display: grid; grid-template-columns: 1.1fr 1fr; }
