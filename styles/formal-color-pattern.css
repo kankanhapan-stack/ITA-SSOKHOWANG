@@ -268,6 +268,43 @@ body.sidebar-collapsed .ita-main-area { margin-left: 0; }
 .ita-search-result-item:hover, .ita-search-result-item:focus { border-color: var(--ita-primary); background: var(--ita-primary-soft); }
 .ita-search-mark { background: #ffeaa6; color: inherit; padding: 0 1px; border-radius: 3px; }
 
+/* แจ้งเตือน */
+.ita-bell-count { position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border: 2px solid #fff; border-radius: 11px; background: #5d6c82; color: #fff; font-size: .75rem; font-weight: 700; line-height: 17px; text-align: center; }
+.ita-bell-count.late { background: #c62f2f; }
+.ita-bell-count.soon { background: #a85f00; }
+.ita-bell-menu { width: min(380px, calc(100vw - 1.5rem)); padding: 0; overflow: hidden; }
+.ita-bell-head { display: flex; flex-direction: column; padding: .8rem 1rem; border-bottom: 1px solid var(--ita-border); }
+.ita-bell-head strong { color: var(--ita-ink); }
+.ita-bell-head span { font-size: .88rem; color: var(--ita-muted); }
+.ita-bell-list { max-height: min(60vh, 440px); overflow-y: auto; }
+.ita-bell-item { display: flex; gap: .75rem; padding: .7rem 1rem; border-bottom: 1px solid #edf1f6; color: var(--ita-text); text-decoration: none; line-height: 1.45; }
+.ita-bell-item:hover, .ita-bell-item:focus-visible { background: var(--ita-primary-soft); }
+.ita-bell-item .fw-semibold { color: var(--ita-ink); }
+.ita-bell-foot { display: block; padding: .75rem 1rem; text-align: center; font-weight: 600; text-decoration: none; background: var(--ita-subtle); }
+.ita-bell-foot:hover { background: var(--ita-primary-soft); }
+.ita-level-ic { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; background: var(--ita-primary-soft); color: var(--ita-primary); }
+.ita-level-ic.late { background: #fdeaea; color: #a82626; }
+.ita-level-ic.soon { background: #fdf3dc; color: #825507; }
+.ita-level-text { color: var(--ita-muted); }
+.ita-level-text.late { color: #a82626; font-weight: 600; }
+.ita-level-text.soon { color: #825507; font-weight: 600; }
+.ita-remind-list { margin: 0 auto .5rem; padding-left: 1.2rem; text-align: left; max-width: 420px; }
+.ita-remind-list li { margin-bottom: .35rem; }
+button.ita-stat-card { width: 100%; text-align: left; color: inherit; }
+button.ita-stat-card:hover { border-color: var(--ita-primary); }
+button.ita-stat-card[aria-pressed="true"] { border-color: var(--ita-primary); box-shadow: 0 0 0 2px var(--ita-primary); }
+.ita-stat-icon.danger { background: #fdeaea; color: #a82626; }
+.ita-stat-icon.warning { background: #fdf3dc; color: #825507; }
+.btn-line { background: #05783a; border: 1px solid #05783a; color: #fff; }
+.btn-line:hover { background: #045c2c; border-color: #045c2c; color: #fff; }
+.ita-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ita-due-tools { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: .9rem 1rem; margin-bottom: .75rem; border-radius: var(--ita-radius-sm); background: var(--ita-subtle); border: 1px solid var(--ita-border); }
+.ita-due-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: .6rem 1.25rem; padding: .9rem 0; border-top: 1px solid var(--ita-border); }
+.ita-due-name { color: var(--ita-ink); }
+.ita-due-dates { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ita-due-date { flex: 1 1 150px; min-width: 0; }
+.ita-due-date .form-text { margin-top: .1rem; }
+
 /* หน้าจัดการ */
 .ita-admin-bar { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; padding: 1rem 1.25rem; }
 .ita-admin-bar .grow { flex: 1 1 240px; min-width: 0; }
@@ -338,7 +375,7 @@ body.sidebar-collapsed .ita-main-area { margin-left: 0; }
   .ita-hero-text { flex-basis: 100%; order: 3; }
   .ita-hero-bar { justify-content: center; }
   .ita-hero-bar .ita-action-group { margin: 0 !important; justify-content: center; }
-  .ita-moit-row { grid-template-columns: 1fr; }
+  .ita-moit-row, .ita-due-row { grid-template-columns: minmax(0, 1fr); }
   .ita-stat-card { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .9rem; }
   .ita-stat-icon { width: 42px; height: 42px; }
   .ita-stat-value { font-size: 1.5rem; }

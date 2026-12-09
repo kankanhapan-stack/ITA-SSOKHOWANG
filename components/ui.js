@@ -74,7 +74,7 @@ export async function copyText(text, msg = 'คัดลอกลิงก์แ
     await navigator.clipboard.writeText(text);
     toast('success', msg);
   } catch {
-    window.Swal.fire({ title: 'คัดลอกข้อความนี้', input: 'text', inputValue: text, confirmButtonText: 'ปิด' });
+    window.Swal.fire({ title: 'คัดลอกข้อความนี้', input: text.includes('\n') ? 'textarea' : 'text', inputValue: text, confirmButtonText: 'ปิด' });
   }
 }
 

@@ -54,7 +54,7 @@ function userForm(u) {
       ${u ? '<div class="col-sm-6"></div>' : ''}
       <div class="col-sm-6"><label class="form-label" for="uN">ชื่อ</label><input class="form-control" id="uN" name="name" required value="${e(u?.name)}" /></div>
       <div class="col-sm-6"><label class="form-label" for="uS">สกุล</label><input class="form-control" id="uS" name="surname" value="${e(u?.surname)}" /></div>
-      <div class="col-sm-6"><label class="form-label" for="uG">กลุ่มงาน</label><select class="form-select" id="uG" name="department">${opt(deps, u?.department)}</select></div>
+      <div class="col-sm-6"><label class="form-label" for="uG">กลุ่มงาน</label><select class="form-select" id="uG" name="department">${opt(deps, u?.department)}</select><div class="form-text">ใช้ส่งแจ้งเตือนหมวด MOIT ที่กลุ่มงานนี้รับผิดชอบ</div></div>
       <div class="col-sm-6"><label class="form-label" for="uO">ตำแหน่ง</label><select class="form-select" id="uO" name="position">${opt(positions, u?.position)}</select></div>
       <div class="col-sm-6"><label class="form-label" for="uR">สิทธิ์การใช้งาน</label><select class="form-select" id="uR" name="role_id">${roleList.map((r) => `<option value="${r.id}"${r.id === (u?.role_id ?? 3) ? ' selected' : ''}>${e(r.name_th)}</option>`).join('')}</select><div class="form-text" id="uRd"></div></div>
       <div class="col-sm-6"><label class="form-label" for="uT">สถานะ</label><select class="form-select" id="uT" name="status"><option value="Y">ใช้งาน</option><option value="N"${u?.status === 'N' ? ' selected' : ''}>ระงับการใช้งาน</option></select></div></div>`,

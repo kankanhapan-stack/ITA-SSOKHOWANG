@@ -17,7 +17,10 @@ const TABS = {
     row: (r) => [`<span class="fw-semibold">${e(r.name)}</span>`, e(r.code || '-'), active(r)],
     form: (r) => text('name', 'ชื่อกลุ่มงาน', r?.name) + text('code', 'รหัสย่อ', r?.code, false) + activeField(r),
     data: (f) => ({ name: f.name.trim(), code: f.code.trim() || null, is_active: f.is_active === '1' }), can: () => true, name: (r) => r.name,
-    async inUse(r) { return (await run(db.from('ita_kpi').select('id').eq('main_dep', r.name).limit(1))).length ? 'มีตัวชี้วัดใช้กลุ่มงานนี้อยู่ ให้ปิดใช้งานแทนการลบ' : ''; },
+    async inUse(r) {
+      const used = await Promise.all(['ita_kpi', 'ita_moit'].map((t) => run(db.from(t).select('id').eq('main_dep', r.name).limit(1))));
+      return used.some((x) => x.length) ? 'มีตัวชี้วัดหรือหมวด MOIT ใช้กลุ่มงานนี้อยู่ ให้ปิดใช้งานแทนการลบ' : '';
+    },
   },
   positions: {
     label: 'ตำแหน่ง', ic: 'id-card', table: 'ita_positions', order: 'sort_order', cols: ['ชื่อตำแหน่ง', 'ลำดับ', 'สถานะ'],

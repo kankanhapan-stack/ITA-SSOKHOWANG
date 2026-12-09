@@ -6,10 +6,12 @@ import { creditHtml, initCreditGuard } from '../core/LicenseGuard.js';
 import { e, icon, url, sanitizeUrl } from '../core/Helpers.js';
 import { refreshIcons, toast, empty, formModal } from './ui.js';
 import { searchModalHtml, initSmartSearch } from './smart_search_modal.js';
+import { bellHtml, initBell } from './notify_bell.js';
 import { rpc } from '../core/Database.js';
 
 const ADMIN_MENU = [
   ['admin_ita', 'admin/index.html', 'folder-kanban', 'จัดการข้อมูลและไฟล์ ITA', null],
+  ['notify', 'admin/notify.html', 'bell-ring', 'แจ้งเตือนและกำหนดส่ง', null],
   ['years', 'admin/years.html', 'calendar-range', 'จัดการปีงบประมาณ', ['year.manage']],
   ['users', 'admin/users.html', 'users', 'จัดการผู้ใช้งาน', ['user.manage', 'rbac.manage']],
   ['master', 'admin/master_data.html', 'database', 'ข้อมูลพื้นฐานหน่วยงาน', ['master.manage', 'user.manage']],
@@ -54,7 +56,7 @@ function navbar() {
 <header class="ita-navbar">
   <button type="button" class="btn btn-light border ita-btn-icon" id="itaMenuToggle" aria-label="เปิดหรือปิดแถบเมนู">${icon('panel-left')}</button>
   <button type="button" class="ita-smart-search-trigger" data-ita-open-search="1">${icon('search')}<span class="text-truncate">ค้นหาเอกสาร หัวข้อ หรือหมวด MOIT</span><span class="ita-kbd d-none d-md-inline">Ctrl+K</span></button>
-  <div class="ms-auto flex-shrink-0">${u ? `
+  <div class="ms-auto flex-shrink-0 d-flex gap-2">${u ? `${bellHtml()}
     <div class="dropdown">
       <button class="btn btn-light border dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">${icon('circle-user-round')}<span class="d-none d-sm-inline">${e(u.display || u.username)}</span></button>
       <ul class="dropdown-menu dropdown-menu-end shadow-sm">
@@ -151,6 +153,7 @@ export async function mountLayout({ active, title, requireLogin = false, permiss
     initSidebar();
     initAccountMenu();
     initSmartSearch();
+    initBell(active).catch(() => {});             // ระบบแจ้งเตือนขัดข้องต้องไม่กระทบหน้าเว็บ
     refreshIcons();
     initCreditGuard();
     const content = document.getElementById('itaContent');

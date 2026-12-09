@@ -9,6 +9,8 @@ import { e, num, icon, url, params, setParams, sanitizeUrl, formatBytes, hasFile
 import { loadYear, allMoits, allItems, stats } from '../../../api/ita_data.js';
 import { ItaCrud } from '../../../api/ita_crud.js';
 import { exportYear } from '../../../api/ita_export.js';
+import { LEVELS, daysText, loadDue } from '../../../core/Notify.js';
+import { refreshBell } from '../../../components/notify_bell.js';
 
 const $ = (id) => document.getElementById(id);
 const { content, years, summary } = await mountLayout({ active: 'admin_ita', title: 'จัดการข้อมูล ITA', requireLogin: true });
@@ -20,6 +22,8 @@ const can = {
 };
 let tree = [];
 let departments = [];
+let due = [];                                    // กำหนดส่งรายหมวดของปีที่เลือก
+const startAt = location.hash.slice(1);           // มาจากลิงก์แจ้งเตือน เช่น #moit-12
 
 const btnIcon = (act, id, ic, label, cls = 'btn-light border') =>
   `<button type="button" class="btn btn-sm ita-btn-icon ${cls}" data-act="${act}" data-id="${id}" title="${label}" aria-label="${label}">${icon(ic)}</button>`;
@@ -61,11 +65,17 @@ function itemRow(d) {
     </div></li>`;
 }
 
+function dueNote(m) {
+  const r = due.find((x) => x.moit_id === m.id && x.level !== 'ok');
+  if (!r?.due_date) return '';
+  return r.level === 'wait' ? `<span class="d-block">ส่งภายใน ${e(ThaiDate.short(r.due_date))}</span>` : `<span class="badge ${LEVELS[r.level].badge} d-block mt-1">${e(daysText(r.days))}</span>`;
+}
+
 function moitCard(m, open) {
   return `<div class="ita-moit-card" id="moit-${m.id}">
   <div class="ita-moit-header"><button type="button" class="ita-moit-toggle ${open ? '' : 'collapsed'}" data-bs-toggle="collapse" data-bs-target="#adminMoit${m.id}" aria-expanded="${open}">
     ${icon('chevron-right', 'chev')}<span class="badge ${m.evidence ? 'badge-soft-success' : 'badge-soft-warning'}">${e(NS.moitBadge(m.moit))}</span><span>${e(NS.moitName(m.moit))}</span></button>
-    <span class="ita-moit-side"><span class="small text-muted text-nowrap">มีเอกสาร ${m.evidence}/${m.total}</span><span class="ita-action-group">
+    <span class="ita-moit-side"><span class="small text-muted text-nowrap text-lg-end">มีเอกสาร ${m.evidence}/${m.total}${dueNote(m)}</span><span class="ita-action-group">
     ${can.add ? `<button type="button" class="btn btn-sm btn-soft-primary" data-act="item-add" data-id="${m.id}">${icon('plus')}<span>เพิ่มหัวข้อ</span></button>` : ''}
     ${can.moit ? btnIcon('moit-edit', m.id, 'pencil', 'แก้ไขหมวด MOIT') : ''}${can.moitDel ? btnIcon('moit-del', m.id, 'trash-2', 'ลบหมวด MOIT', 'btn-light border text-danger') : ''}</span></span></div>
   <div id="adminMoit${m.id}" class="collapse ${open ? 'show' : ''}">${m.items.length ? `<ul class="ita-doc-list">${m.items.map(itemRow).join('')}</ul>` : '<div class="p-3 text-muted">ยังไม่มีหัวข้อในหมวดนี้</div>'}</div></div>`;
@@ -120,20 +130,25 @@ function jump(id, scroll = true) {
   const open = (c) => c && window.bootstrap.Collapse.getOrCreateInstance(c, { toggle: false }).show();
   for (let c = el.parentElement.closest('.collapse'); c; c = c.parentElement.closest('.collapse')) open(c);
   open(el.querySelector(':scope > .collapse'));
-  if (scroll) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 450);
+  if (scroll) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: id.startsWith('doc-') ? 'center' : 'start' }), 450);
   el.classList.add('ita-active-highlight');
   setTimeout(() => el.classList.remove('ita-active-highlight'), 3500);
 }
 
+async function load() {
+  [tree, due] = await Promise.all([loadYear(st.year), loadDue(st.year).catch(() => [])]);
+}
+
 async function reload(focusId) {
-  tree = await loadYear(st.year);
+  await load();
   render(focusId);
+  refreshBell().catch(() => {});
 }
 
 async function switchYear(year) {
   st.year = year;
   $('workspace').innerHTML = spinner();
-  try { await reload(); } catch (err) { $('workspace').innerHTML = `<div class="alert alert-danger">${e(err.message)}</div>`; }
+  try { await load(); render(); } catch (err) { $('workspace').innerHTML = `<div class="alert alert-danger">${e(err.message)}</div>`; }
 }
 
 // ---------- ฟอร์ม ----------
@@ -254,3 +269,6 @@ $('txtQ').addEventListener('input', debounce((ev) => { st.q = ev.target.value.tr
 
 departments = (await run(db.from('ita_departments').select('name').eq('is_active', true).order('id'))).map((d) => d.name);
 await switchYear(st.year);
+const jumpTo = (hash) => { if (/^(kpi|moit|doc)-\d+$/.test(hash)) jump(hash); };
+window.addEventListener('hashchange', () => jumpTo(location.hash.slice(1)));
+jumpTo(startAt);
